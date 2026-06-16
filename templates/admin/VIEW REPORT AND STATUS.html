@@ -1,0 +1,44 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{% extends 'admin/index.html' %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" action="searchreport#about">
+  <table width="968" height="359" border="1" class="table table-striped">
+    <tr>
+      <th colspan="6" scope="row"><div align="left">DATE
+        <label>
+        <input type="date" name="textfield" value="{{ n }}" required/>
+        </label>
+        <label>
+        <input type="submit" name="Submit" value="SEARCH"  class="btn btn-secondary"/>
+        </label>
+      </div></th>
+    </tr>
+    <tr>
+      <th scope="row"><div align="center"><strong>DATE</strong></div></th>
+      <td><div align="center"><strong>COMPLAINT</strong></div></td>
+      <td><div align="center"><strong>STATUS</strong></div></td>
+      <td><div align="center"><strong>REPORT</strong></div></td>
+      <td><div align="center"><strong>PWD OFFICER NAME </strong></div></td>
+      <td><div align="center"><strong>COMPANY NAME </strong></div></td>
+    </tr>
+      {% for i in val %}
+    <tr>
+      <th height="240" scope="row">&nbsp;{{ i.date }}</th>
+      <td>{{ i.REQUEST.BRODCAST.ASSIGN_PWD.COMPLAINTS.complaints }}</td>
+      <td>&nbsp;{{ i.status }}</td>
+        <td><a href="{{ i.report.url }}" download>REPORT</a></td>
+      <td>&nbsp;{{ i.REQUEST.BRODCAST.ASSIGN_PWD.PWD_OFFICERS.officer_name }}</td>
+      <td>&nbsp;{{ i.REQUEST.COMPANIES.company_name }}</td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+{#</html>#}
+{% endblock %}

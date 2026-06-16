@@ -1,0 +1,51 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+
+
+{% extends 'COMPANIES/indexcomp.html' %}
+{% block body %}
+
+
+<body>
+<p>&nbsp;</p>
+<form id="form1" name="form1" method="post" action="search_work_status#about">
+  <table width="1111" height="428" border="1" class="table table-striped">
+    <tr>
+      <td colspan="5"><strong>DATE</strong>
+        <label>
+        <input type="date" name="a" value="{{ n }}" required/>
+      </label>
+        <label>
+        <input type="submit" name="Submit" class="btn btn-secondary value="SEARCH" />
+      </label></td>
+    </tr>
+    <tr>
+      <td width="373"><div align="center"><strong>COMPANY NAME </strong></div></td>
+      <td width="170"><div align="center"><strong>REPORT</strong></div></td>
+      <td width="167"><div align="center"><strong>STATUS</strong></div></td>
+      <td width="94"><div align="center"><strong>DATE</strong></div></td></td>
+
+    </tr>
+            {% for i in val %}
+
+    <tr>
+      <td><div align="center">{{ i.REQUEST.COMPANIES.company_name }}</div></td>
+        <td><div align="center"><a href="{{ i.report }}"download>REPORT</a></div></td>
+      <td><div align="center">{{ i.status }}</div></td>
+      <td><div align="center">{{ i.date }}</div></td>
+
+
+    </tr>
+                  {% endfor %}
+
+  </table>
+</form>
+<p>&nbsp;</p>
+</body>
+{#</html>#}
+{% endblock %}
+

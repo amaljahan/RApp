@@ -1,0 +1,44 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{% extends 'PWD OFF/indexpwd.html' %}
+{% block body %}
+
+
+<body>
+<form id="form1" name="form1" method="post" action="">
+  <table width="985" height="423" border="1" class="table table-striped  ">
+    <tr>
+      <td colspan="5"><strong>DATE</strong>
+        <label>
+        <input type="text" name="textfield" required/>
+      </label>
+        <label>
+        <input type="submit" name="Submit" value="SEARCH" class="btn btn-secondary" />
+      </label></td>
+    </tr>
+    <tr>
+      <td width="203"><div align="center"><strong>COMPLAINT</strong></div></td>
+      <td width="132"><div align="center"><strong>REPORT</strong></div></td>
+      <td width="130"><div align="center"><strong>STATUS</strong></div></td>
+      <td width="92"><div align="center"><strong>DATE</strong></div></td>
+      <td width="237" rowspan="2"><div align="center"><strong><a href="#">DELETE</a></strong></div></td>
+    </tr>
+    <tr>
+      <td><div align="center"></div></td>
+      <td><div align="center"></div></td>
+      <td><div align="center"></div></td>
+      <td><div align="center"></div></td>
+    </tr>
+    <tr>
+      <td colspan="5"><div align="center"><strong><a href="#">ADD NEW</a></strong></div></td>
+    </tr>
+  </table>
+</form>
+<p>&nbsp;</p>
+</body>
+{#</html>#}
+{% endblock %}

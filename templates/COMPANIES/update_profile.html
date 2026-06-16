@@ -1,0 +1,78 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+
+{% extends 'COMPANIES/indexcomp.html' %}
+{% block body %}
+
+
+<body>
+<form action="/update_pro#about" method="post" enctype="multipart/form-data" name="form1" id="form1">
+  <table width="891" height="484" border="1" class="table table-striped">
+      <tr>
+          <td>Image</td>
+          <td><img src="{{ val.image.url }}" height="100px" width="100px"></td>
+      </tr>
+    <tr>
+      <td width="703"><strong>COMPANY NAME </strong></td>
+      <td width="172"><label>
+        <input type="text" name="c" value="{{ val.company_name }}" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <td><strong>PLACE</strong></td>
+      <td><label>
+        <input type="text" name="d" value="{{ val.place }}" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <td><strong>POST</strong></td>
+      <td><label>
+        <input type="text" name="e" value="{{ val.post }}" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <td><strong>PIN</strong></td>
+      <td><input type="text" name="f" value="{{ val.pin }}" required pattern="[0-9]{6}"/></td>
+    </tr>
+    <tr>
+      <td><strong>Details</strong></td>
+      <td><input type="text" name="g" value="{{ val.detail }}" required/></td>
+    </tr>
+    <tr>
+      <td><strong>CONTACT NUMBER </strong></td>
+      <td><input type="text" name="h" value="{{ val.contact_number }}" required pattern="[6789][0-9]{9}"/></td>
+    </tr>
+    <tr>
+      <td><strong>EMAIL ID </strong></td>
+      <td><input type="text" name="i" value="{{ val.email }}" required pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"/></td>
+    </tr>
+    <tr>
+      <td><strong>PROOF</strong></td>
+      <td><label>
+        <input type="file" name="file" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <td><strong>IMAGE</strong></td>
+      <td><label>
+        <input type="file" name="file2" accept="image/jpeg,image/png"/>
+      </label></td>
+    </tr>
+
+
+    <tr>
+      <td colspan="2"><label> </label>
+          <div align="center">
+            <input type="submit" class="btn btn-primary" name="Submit" value="UPDATE" />
+        </div></td>
+    </tr>
+  </table>
+</form>
+</body>
+{#</html>#}
+{% endblock %}
+

@@ -1,0 +1,51 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{% extends 'PWD OFF/indexpwd.html' %}
+{% block body %}
+
+
+<body>
+<form id="form1" name="form1" method="post" action="search_VIEW_complaints_and_send_to_admin#about">
+  <table width="827" height="340" border="1" class="table table-striped  ">
+
+        <th colspan="6" scope="row">  <br>  <br>
+        <div align="left">DATE
+        <label>
+        <input type="date" name="textfield" value="{{ n }}"  required/>
+        </label>
+        <label>
+        <input type="submit" name="Submit" value="SEARCH" class="btn btn-secondary"/>
+        </label>  <br>  <br>
+
+      </div></th>
+
+    <tr>
+      <td width="189"><div align="center"><strong>COMPLAINTS</strong></div></td>
+      <td width="77"><div align="center"><strong>DATE</strong></div></td>
+      <td width="167"><div align="center"><strong>USER NAME</strong></div></td>
+      <td width="96"><div align="center"><strong>IMAGE</strong></div></td>
+      <td width="96"><div align="center"><strong></strong></div></td>
+    </tr>
+    {% for i in val %}
+  <tr>
+    <td><div align="center">{{ i.COMPLAINTS.complaints }}</div></td>
+    <td><div align="center">{{ i.COMPLAINTS.date }}</div></td>
+    <td><div align="center">{{ i.COMPLAINTS.USER.first_name }} {{ i.COMPLAINTS.USER.last_name }}</div></td>
+    <td><div align="center"><img src="{{ i.COMPLAINTS.photo.url }}" width="200" height="200" /></div></td>
+    <td><p align="center"><strong><a href="SUPPORT_COMPLAINTS/{{ i.COMPLAINTS.id }}#about">SUPPORT COMPALINTS</a></strong></p>
+        <p align="center">&nbsp;</p>
+      <p align="center"><strong>{% if i.status == "pending" %}<a href="send_to_admin/{{ i.id }}#about">SEND TO ADMIN </a>
+          <p align="center"><strong><a href="deletedcompl/{{ i.COMPLAINTS.id }}#about">DELETE </a>
+      {% else  %} forwarded to admin {% endif %}</strong></p>
+      </td>
+  </tr>
+    {% endfor %}
+  </table>
+</form>
+</body>
+{#</html>#}
+{% endblock %}

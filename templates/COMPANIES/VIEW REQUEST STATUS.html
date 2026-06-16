@@ -1,0 +1,53 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+
+
+{% extends 'COMPANIES/indexcomp.html' %}
+{% block body %}
+
+
+<body>
+<form id="form1" name="form1" method="post" action="search_requst_status#about">
+  <table width="555" height="451" border="1" class="table table-striped">
+    <tr>
+      <td colspan="5"><strong>DATE</strong>
+        <label>
+        <input type="date" name="textfield" value="{{ n }}" required/>
+      </label>
+      <label>
+        <input type="submit" name="Submit" class="btn btn-secondary value="SEARCH" />
+      </label></td>
+    </tr>
+    <tr>
+      <td><div align="center"><strong>PWD NAME </strong></div></td>
+      <td><div align="center"><strong>REQUEST</strong></div></td>
+      <td><div align="center"><strong>DATE</strong></div></td>
+      <td><div align="center"><strong>STATUS</strong></div></td>
+      <td><div align="center"><strong></strong></div></td>
+
+
+
+
+    </tr>
+            {% for i in val %}
+    <tr>
+      <td>&nbsp;{{ i.BRODCAST.ASSIGN_PWD.PWD_OFFICERS.officer_name }}</td>
+      <td>&nbsp;{{ i.request }}</td>
+      <td>&nbsp;{{ i.date }}</td>
+      <td>&nbsp;{{ i.status }}</td>
+       <td><strong>{% if i.status == "pending" %}<a href="UPDATE_REPORT/{{ i.id }}#about" class="btn btn-primary">UPDATE WORK</a></strong><br><br>
+       <strong><a href="SEND_REPORT/{{ i.id }}#about" class="btn btn-success">SEND REPORT</a>{% else  %} Reported {% endif %}</strong>
+       </td>
+    </tr>
+                  {% endfor %}
+  </table>
+</form>
+</body>
+
+{#</html>#}
+{% endblock %}
+

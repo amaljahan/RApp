@@ -1,0 +1,51 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{% extends 'admin/index.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="search_cmp_apr_rej#about">
+  <table width="828" height="302" border="1" class="table table-striped">
+    <tr>
+      <td colspan="7">COMPANY NAME 
+        <label>
+        <input type="text" name="textfield" value="{{ s }}" required/>
+        <input type="submit" name="Submit" value="SEARCH" class="btn btn-secondary" />
+      </label></td>
+    </tr>
+    <tr>
+      <td width="190">COMPANY NAME </td>
+      <td width="100">ADDRESS</td>
+      <td width="90">DETAILS</td>
+      <td width="75">PROOF</td>
+      <td width="72">IMAGE</td>
+      <td width="103">EMAIL ID </td>
+      <td width="103"> </td>
+
+    </tr>
+       {% for i in val %}
+    <tr>
+      <td>{{ i.company_name }}</td>
+      <td>{{ i.place}},{{ i.post }},{{ i.pin }}</td>
+      <td>{{i.detail}}</td>
+      <td><a href="{{ i.proof.url }}" download="">PROOF</a></td>
+      <td>&nbsp;<img src="{{ i.image.url }}" height="50px" width="50px"></td>
+      <td>&nbsp;{{ i.email }}</td>
+
+
+
+
+     <td >{% if i.LOGIN.type == "pending" %}<p><a href="company_accept/{{ i.LOGIN.id }}#about"  class="btn btn-primary">ACCEPT</a></p>
+      <p><a href="company_reject/{{ i.LOGIN.id }}#about"  class="btn btn-danger">REJECT</a></p> {% else %} {{ i.LOGIN.type }} {% endif %}</td>
+
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+{#</html>#}
+{% endblock %}
